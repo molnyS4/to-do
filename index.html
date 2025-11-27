@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super ToDo Global</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button id="settings-btn" onclick="toggleMenu()"><i class="fa-solid fa-gear"></i></button>
+
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3 data-lang="settings_title">Налаштування</h3>
+            <button onclick="toggleMenu()" class="close-btn">&times;</button>
+        </div>
+        
+        <div class="sidebar-content">
+            <div class="setting-group">
+                <label data-lang="language_label">Мова / Language</label>
+                <select id="language-select" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="uk" selected>Українська</option>
+                    <option value="pl">Polski</option>
+                    <option value="de">Deutsch</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                    <option value="it">Italiano</option>
+                    <option value="pt">Português</option>
+                    <option value="zh">中文 (Chinese)</option>
+                    <option value="ja">日本語 (Japanese)</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label data-lang="accessibility_title">Доступність</label>
+                
+                <div class="checkbox-row">
+                    <input type="checkbox" id="contrast-toggle" onchange="toggleContrast()">
+                    <span data-lang="high_contrast">Високий контраст</span>
+                </div>
+
+                <div class="checkbox-row">
+                    <input type="checkbox" id="text-toggle" onchange="toggleLargeText()">
+                    <span data-lang="large_text">Великий текст</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="todo-app">
+            <div class="header">
+                <h2 data-lang="app_title">Мої Завдання</h2>
+                <button onclick="pickRandomTask()" class="magic-btn">
+                    <i class="fa-solid fa-dice"></i> <span data-lang="fate_btn">Доля</span>
+                </button>
+            </div>
+            
+            <div class="input-section">
+                <input type="text" id="input-box" placeholder="Додати нове завдання...">
+                
+                <div class="options-row">
+                    <input type="date" id="date-box" class="date-input">
+                    <select id="priority-selector">
+                        <option value="normal" data-lang="priority_normal">Звичайний</option>
+                        <option value="important" data-lang="priority_important">Важливий</option>
+                    </select>
+                    <label class="repeat-check">
+                        <input type="checkbox" id="repeat-box"> 
+                        <span><i class="fa-solid fa-rotate"></i> <span data-lang="repeat_label">Повтор</span></span>
+                    </label>
+                </div>
+
+                <button onclick="addTask()" class="add-btn" data-lang="add_btn">Додати</button>
+            </div>
+
+            <ul id="list-container">
+                </ul>
+        </div>
+    </div>
+
+    <div id="focus-overlay" class="hidden">
+        <div class="focus-card">
+            <h3 data-lang="fate_result_title">Доля обрала:</h3>
+            <p id="focus-task-text">...</p>
+            <button onclick="closeFocus()" data-lang="fate_close_btn">Зрозумів!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
